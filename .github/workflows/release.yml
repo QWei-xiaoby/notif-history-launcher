@@ -1,0 +1,27 @@
+name: Release APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 校验 APK
+        run: |
+          test -f app/release/notif-history-launcher-v2.1.apk
+          sha256sum app/release/notif-history-launcher-v2.1.apk
+
+      - name: 创建 Release 并上传 APK
+        uses: softprops/action-gh-release@v2
+        with:
+          name: v2.1 桌面图标版
+          body_path: RELEASE_NOTES.md
+          files: app/release/notif-history-launcher-v2.1.apk
