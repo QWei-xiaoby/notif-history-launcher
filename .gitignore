@@ -2,4 +2,3 @@ app/build/
 *.jks
 *.idsig
 
-app/release/*.apk
