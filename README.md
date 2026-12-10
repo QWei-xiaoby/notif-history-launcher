@@ -81,7 +81,7 @@
 
 ## 构建
 
-需要 Android SDK（build-tools 37.0.0 + platform android-37）和 JDK 17：
+需要 Android SDK（build-tools 37.0.0 + platform android-37.0）和 JDK 17：
 
 ```bash
 export ANDROID_SDK_ROOT=/path/to/android/sdk

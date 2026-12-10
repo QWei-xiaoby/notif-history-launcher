@@ -25,4 +25,4 @@ adb shell am force-stop com.android.settings
 
 ### 校验
 
-SHA-256：`e931999052e2cfd6b70018a9d064382f3e98adb0cfda66258c708a05c02f00a2`
+SHA-256：`e3636a4ee0ad73bc0bc68076f0fc469e2e209400105664afd4d4f9c9b1115d1c`

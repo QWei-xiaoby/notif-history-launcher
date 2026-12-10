@@ -5,14 +5,14 @@ set -euo pipefail
 
 SDK="${ANDROID_SDK_ROOT:?需要设置 ANDROID_SDK_ROOT}"
 BT="$SDK/build-tools/37.0.0"
-JAR="$SDK/platforms/android-37/android.jar"
+JAR="$SDK/platforms/android-37.0/android.jar"
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 OUT="$ROOT/app/build"
 
 rm -rf "$OUT" && mkdir -p "$OUT/res/drawable" "$OUT/gen" "$OUT/classes" "$OUT/dex"
 
 # 1. 生成 PNG launcher icon（Java 生成，不提交二进制）
-javac -d "$OUT" "$ROOT/tools/GenIcon.java"
+javac -encoding UTF-8 -d "$OUT" "$ROOT/tools/GenIcon.java"
 java -cp "$OUT" GenIcon "$OUT/res/drawable/ic_launcher.png"
 
 # 2. 资源编译
