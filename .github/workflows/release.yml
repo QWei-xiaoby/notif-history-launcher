@@ -1,9 +1,11 @@
 name: Release APK
 
+# 推送到 main 即发布 v2.1（无需手动建 tag）。
+# 用 github.ref 自动建 tag，重复推送会更新同一个 Release。
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
 
 permissions:
   contents: write
@@ -14,14 +16,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 校验 APK
+      - name: 还原 APK
         run: |
-          test -f app/release/notif-history-launcher-v2.1.apk
-          sha256sum app/release/notif-history-launcher-v2.1.apk
+          base64 -d app/release/apk.base64.txt > notif-history-launcher-v2.1.apk
+          sha256sum notif-history-launcher-v2.1.apk
 
       - name: 创建 Release 并上传 APK
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v2.1
           name: v2.1 桌面图标版
           body_path: RELEASE_NOTES.md
-          files: app/release/notif-history-launcher-v2.1.apk
+          files: notif-history-launcher-v2.1.apk

@@ -72,9 +72,9 @@
 ├── app/src/main/java/.../MainActivity.java   # 全部逻辑，约 15 行
 ├── tools/GenIcon.java                        # 生成 PNG 桌面图标（见下方为什么）
 ├── res/drawable/ic_history.xml               # 早期矢量图标，保留作记录
-├── app/release/notif-history-launcher-v2.1.apk  # 预编译 Release 包
+├── app/release/apk.base64.txt                # 预编译 APK 的 base64（文本入库）
 ├── build.sh                                  # 纯命令行一键构建
-└── .github/workflows/release.yml             # 打 tag 自动发 Release
+└── .github/workflows/release.yml             # 推 main 自动发 Release
 ```
 
 **为什么图标用 Java 生成而不是提交 PNG**：HyperOS 桌面不渲染 vector XML 格式的 launcher icon（显示空白），必须用 PNG。把 PNG 生成逻辑写成 `GenIcon.java`，构建时生成，源码树里不放中间二进制；仓库里只保留一份预编译 APK 供直接使用。
@@ -107,13 +107,14 @@ adb install -r app/release/notif-history-launcher-v2.1.apk
 
 ## Release
 
-仓库里的 `app/release/notif-history-launcher-v2.1.apk` 是预编译包。
+预编译 APK 以 base64 文本形式存在 `app/release/apk.base64.txt`（GitHub API 传不了二进制）。
 
-维护者推送 `v*` tag 时，`.github/workflows/release.yml` 会自动创建 Release 并上传该 APK：
+推送到 `main` 时，`.github/workflows/release.yml` 自动把 base64 还原成 APK，创建 `v2.1` Release 并上传安装包。重复推送会更新同一个 Release。
+
+本地若要还原：
 
 ```bash
-git tag v2.1
-git push origin v2.1
+base64 -d app/release/apk.base64.txt > notif-history-launcher-v2.1.apk
 ```
 
 ## License
