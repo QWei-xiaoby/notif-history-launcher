@@ -93,7 +93,7 @@ MIUI / HyperOS（以及部分国产 ROM）把 Android 原生的「通知历史�
 └── .github/workflows/release.yml             # 推 main 自动发 Release
 ```
 
-**为什么图标用 Java 生成而不是提交 PNG**：HyperOS 桌面不渲染 vector XML 格式的 launcher icon（显示空白），必须用 PNG。把 PNG 生成逻辑写成 `GenIcon.java`，构建时生成，源码树里不放中间二进制；仓库里只保留一份预编译 APK 供直接使用。
+**为什么图标用 Java 生成而不是提交 PNG**：HyperOS 桌面不渲染 vector XML 格式的 launcher icon（显示空白），必须用 PNG。把 PNG 生成逻辑写成 `GenIcon.java`，构建时生成，源码树里不放中间二进制；预编译包以 base64 文本存在 `app/release/apk.base64.txt`，Release 里可下载 APK。
 
 ## 构建
 
